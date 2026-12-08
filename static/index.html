@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightAI | Document Intelligence</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>InsightAI</strong><small>DOCUMENT INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" id="navHome">▦ &nbsp; Overview</button>
+    <button class="nav" id="navDocs">▤ &nbsp; My Documents</button>
+    <div class="side-label saved-label">SAVED SUMMARIES <span id="summaryCount">0</span></div>
+    <div id="savedSummaries" class="saved-list"><div class="side-empty">Your saved summaries will appear here.</div></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span id="connection">Checking AI service...</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Document Intelligence</h1></div><div class="top-right"><span class="pill">AI ASSISTANT</span></div></header>
+    <section class="welcome">
+      <div><div class="eyebrow light">WELCOME TO INSIGHTAI</div><h2>Turn documents into<br>useful insights.</h2><p>Upload, organize, read, summarize, search and export your documents with AI assistance.</p></div>
+      <div class="welcome-symbol">✧</div>
+    </section>
+    <section class="stats">
+      <div class="stat-card"><span>DOCUMENTS</span><strong id="docCount">0</strong><small>Stored in your workspace</small></div>
+      <div class="stat-card"><span>SAVED SUMMARIES</span><strong id="summaryStat">0</strong><small>Available in the left panel</small></div>
+      <div class="stat-card"><span>SUPPORTED FILES</span><strong>03</strong><small>PDF, DOCX, TXT</small></div>
+    </section>
+    <div class="content-grid">
+      <section class="panel" id="libraryPanel">
+        <div class="panel-heading"><div><div class="eyebrow">GET STARTED</div><h3>Upload a document</h3></div><span class="step">01</span></div>
+        <label class="dropzone" for="fileInput"><div class="upload-icon">↑</div><strong>Choose a file to upload</strong><span>PDF, DOCX or TXT · Max 15 MB recommended</span><em>Browse files</em></label>
+        <input id="fileInput" type="file" accept=".pdf,.docx,.txt" hidden>
+        <div id="uploadStatus" class="notice">Files are stored in your local workspace.</div>
+        <div class="panel-heading docs-heading"><div><div class="eyebrow">LIBRARY</div><h3>Your documents</h3></div><button class="text-button" id="refreshBtn">Refresh ↻</button></div>
+        <input id="docSearch" class="search-input" placeholder="Search documents...">
+        <div id="documents" class="documents"><div class="empty">No documents yet. Upload one to begin.</div></div>
+        <div class="reader" id="reader">
+          <div class="reader-head"><div><div class="eyebrow">DOCUMENT READER</div><h3 id="readerTitle">Select a document</h3></div><button class="text-button" id="closeReader">Close ×</button></div>
+          <div class="reader-actions"><button class="mini" id="downloadText">Export extracted text (.txt)</button></div>
+          <pre id="readerText">Choose View on a document to read its extracted text.</pre>
+        </div>
+      </section>
+      <section class="panel assistant">
+        <div class="panel-heading"><div><div class="eyebrow">AI WORKSPACE</div><h3>Ask your document</h3></div><span class="step">02</span></div>
+        <div class="selected-doc" id="selectedDoc">No document selected. Choose one from your library.</div>
+        <label class="field-label" for="question">YOUR QUESTION</label>
+        <textarea id="question" placeholder="e.g. What are the main findings in this document?"></textarea>
+        <button class="primary full" id="askBtn">Ask AI <span>→</span></button>
+        <div class="answer-wrap"><div class="answer-title">AI RESPONSE</div><div id="answer" class="answer">Your answer will appear here.</div>
+        <button class="secondary full" id="saveAnswerBtn">Save this response as a summary</button></div>
+        <button class="secondary full" id="summaryBtn">Generate document summary</button>
+        <div class="summary" id="summary"></div>
+        <div class="export-row" id="currentExport" hidden><button class="mini" data-format="txt">TXT</button><button class="mini" data-format="docx">Word</button><button class="mini" data-format="pdf">PDF</button></div>
+      </section>
+    </div>
+    <footer>InsightAI · AI-powered document workspace · FastAPI, SQLite and Ollama/OpenAI</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
