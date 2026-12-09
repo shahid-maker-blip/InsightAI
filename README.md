@@ -27,6 +27,16 @@ A full-stack document assistant that lets a user upload PDF, DOCX and TXT files,
 - For the default local AI option: install Ollama and download a model, e.g. `ollama pull qwen2.5:3b`
 - Alternatively, an OpenAI API key can be configured (API usage may incur charges).
 
+
+## Screenshots
+
+### Dashboard
+![InsightAI Dashboard](screenshots/dashboard.webp)
+
+### Analysis Results
+![InsightAI Results](screenshots/result.webp)
+
+
 ## Run on Windows (PowerShell)
 1. Extract the ZIP and open the project folder in VS Code.
 2. Create and activate a virtual environment:
