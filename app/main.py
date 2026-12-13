@@ -94,13 +94,13 @@ def extract_text(path: Path) -> str:
     raise ValueError("Supported formats are PDF, DOCX, and TXT.")
 
 async def call_ai(prompt: str) -> str:
-    provider = os.getenv("AI_PROVIDER", "ollama").lower()
+    provider = os.getenv("AI_PROVIDER", "ollama").strip().lower()
     if provider == "openai":
-        api_key = os.getenv("OPENAI_API_KEY", "")
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
         if not api_key:
             raise HTTPException(503, "OPENAI_API_KEY is missing. Add it to your .env file.")
-        model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-        base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
+        base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
         async with httpx.AsyncClient(timeout=120) as client:
             response = await client.post(
                 f"{base_url}/chat/completions",
