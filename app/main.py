@@ -89,9 +89,10 @@ async def call_ai(prompt: str) -> str:
         if not api_key:
             raise HTTPException(503, "OPENAI_API_KEY is missing. Add it to your .env file.")
         model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
         async with httpx.AsyncClient(timeout=120) as client:
             response = await client.post(
-                "https://api.openai.com/v1/chat/completions",
+                f"{base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}"},
                 json={"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.3}
             )
