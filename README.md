@@ -2,6 +2,9 @@
 
 A full-stack document assistant that lets a user upload PDF, DOCX and TXT files, extract their text, generate AI summaries, and ask questions grounded in a selected document.
 
+**Live Website:** https://insight-ai-one-blush.vercel.app  
+**GitHub:** https://github.com/shahid-maker-blip/InsightAI
+
 ## Features
 - Responsive document workspace dashboard
 - PDF, DOCX and TXT upload and text extraction
