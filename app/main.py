@@ -93,14 +93,21 @@ def extract_text(path: Path) -> str:
         return path.read_text(encoding="utf-8", errors="replace")
     raise ValueError("Supported formats are PDF, DOCX, and TXT.")
 
+def clean_setting(value: str) -> str:
+    """Normalize env values pasted from chats/docs: lookalike dashes, quotes, invisible spaces."""
+    for ch in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212":
+        value = value.replace(ch, "-")
+    value = value.replace("\u200b", "").replace("\ufeff", "").replace("\u00a0", " ")
+    return value.strip().strip('"').strip("'").strip()
+
 async def call_ai(prompt: str) -> str:
-    provider = os.getenv("AI_PROVIDER", "ollama").strip().lower()
+    provider = clean_setting(os.getenv("AI_PROVIDER", "ollama")).lower()
     if provider == "openai":
-        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        api_key = clean_setting(os.getenv("OPENAI_API_KEY", ""))
         if not api_key:
             raise HTTPException(503, "OPENAI_API_KEY is missing. Add it to your .env file.")
-        model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
-        base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
+        model = clean_setting(os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+        base_url = clean_setting(os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
         async with httpx.AsyncClient(timeout=120) as client:
             response = await client.post(
                 f"{base_url}/chat/completions",
@@ -130,7 +137,13 @@ def home():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "app": "InsightAI", "provider": os.getenv("AI_PROVIDER", "ollama")}
+    provider = clean_setting(os.getenv("AI_PROVIDER", "ollama")).lower()
+    info = {"status": "ok", "app": "InsightAI", "provider": provider,
+            "database": "postgres" if DATABASE_URL else "sqlite"}
+    if provider == "openai":
+        info["model"] = clean_setting(os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+        info["api_host"] = clean_setting(os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")).split("/")[2]
+    return info
 
 @app.get("/api/documents")
 def list_documents():
