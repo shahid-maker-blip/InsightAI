@@ -15,15 +15,16 @@ A full-stack document assistant that lets a user upload PDF, DOCX and TXT files,
 - Saved summaries in the left sidebar, with open and delete controls
 - Export saved summaries to TXT, DOCX, and PDF
 - Save AI question-and-answer responses as reusable summaries
-- Local AI through Ollama, or optional OpenAI API integration
+- AI through the Groq API (GPT-OSS 120B), any OpenAI-compatible API, or local Ollama
 - FastAPI REST endpoints and interactive API documentation
 
 ## Technology
-- Backend: Python, FastAPI, SQLAlchemy
 - Frontend: HTML, CSS, JavaScript
-- Database: SQLite
-- AI: Ollama (default) or OpenAI API
-- Document processing: pypdf and python-docx and ReportLab
+- Backend: Python, FastAPI, SQLAlchemy, Uvicorn
+- AI: Groq API with the GPT-OSS 120B model (OpenAI-compatible API); Ollama supported for local use
+- Database: PostgreSQL on Neon (live); SQLite for local development
+- Document processing: pypdf, python-docx and ReportLab
+- Hosting: Vercel
 
 ## Requirements
 - Python 3.10+
